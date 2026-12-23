@@ -1,2 +1,72 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-primary: #0156ff;
+  --color-primary-hover: #0043cc;
+  --color-surface: #f5f7ff;
+  --color-muted: #a2a6b0;
+  --color-subtle: #666666;
+  --color-border: #cacdd8;
+  --color-ink: #020203;
+  --color-success: #78a962;
+  --color-danger: #c94d3f;
+  --color-warning: #e9a426;
+  --color-zip: #00aeb8;
+  --color-zip-ink: #272560;
+  --font-sans: var(--font-poppins), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #000000;
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid #0156ff;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out both;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out both;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

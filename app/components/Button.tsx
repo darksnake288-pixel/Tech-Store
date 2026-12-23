@@ -1,5 +1,22 @@
-export default function Button({ text }: { text: string }) {
-    return (
-        <button className="w-37.75 h-12.5 rounded-[50px] bg-[#0156FF] text-white font-semibold text-[14px] cursor-pointer hover:bg-[#132eff] active:scale-95 active:duration-100">{text}</button>
-    )
+import type { ButtonHTMLAttributes } from "react";
+
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  text: string;
+}
+
+export default function Button({
+  text,
+  className = "",
+  type = "button",
+  ...props
+}: ButtonProps) {
+  return (
+    <button
+      type={type}
+      className={`inline-flex h-[50px] min-w-[151px] cursor-pointer items-center justify-center rounded-[50px] bg-[#0156FF] px-6 text-[14px] font-semibold text-white transition-all duration-150 hover:bg-[#0043CC] active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
+      {...props}
+    >
+      {text}
+    </button>
+  );
 }
