@@ -59,7 +59,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+### Open [Link](https://tech-store-kappa-livid.vercel.app/).
 
 ### Production Build
 
